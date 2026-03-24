@@ -51,7 +51,7 @@ def run_transcription(job_id: str, tmp_path: str, original_filename: str):
     try:
         jobs[job_id]["status"] = "processing"
         config = aai.TranscriptionConfig(
-            speech_model=aai.SpeechModel.best,
+            speech_models=["universal-3-pro", "universal-2"],
             speaker_labels=True,
         )
         transcriber = aai.Transcriber()
